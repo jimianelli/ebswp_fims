@@ -1,0 +1,95 @@
+---
+title: "FIMS reference points and 2027 pollock catch"
+subtitle: "Eastern Bering Sea walleye pollock, Model 26.0 comparison"
+format:
+  html:
+    toc: true
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+## Fit first, calculate reference points second
+
+The Model 26.0 bridge (`index.qmd` in this folder) adapts the EBS pollock snapshot to the
+C++/TMB version of FIMS. It first checks the historical replay, then estimates
+a conditional model with fishing mortality, catchability, mean recruitment and
+recruitment deviations free. It writes annual recruitment to
+`results/model26_fims_current_series.csv`. This conditional fit is distinct
+from the adopted SAFE Rceattle fit.
+
+From the root of the pollock `fims` checkout:
+
+```sh
+Rscript --vanilla subprojects/model26-fims/check_current_fims.R --fit
+Rscript --vanilla subprojects/model26-fims/check_fims_reference_points.R
+```
+
+The second command uses the reference-point feature installed in
+`subprojects/model26-fims/.r-library/reference-points`. It reads the archived
+Model 26.0 mortality, spawning maturity, weight and selectivity schedules and
+projected 2027 survivors, using the FIMS age-entry recruitment average for the
+two five-year sensitivities. The SAFE replay uses the adopted Rceattle
+recruitment window (1978–2023); the sensitivities use FIMS 1978–2024.
+Catch weights and spawning weights enter separate calculations.
+
+## Reference points and forecast catch
+
+With fishing mortality multiplier $F$, selectivity $s_{a,f}$ and natural
+mortality $M_a$, total mortality is $Z_a=M_a+F\sum_f s_{a,f}$.
+Per-recruit numbers propagate with $\exp(-Z_a)$ from the source age.
+The terminal plus group accumulates survivors, and spawning abundance
+uses $\exp(-t_s Z_a)$ for spawning fraction $t_s$.
+
+If $\phi(F)$ is spawning biomass per recruit, solve
+$\phi(F_x)/\phi(0)=x$. The management biomass proxies are
+$B_{100\%}=\bar R\phi(0)$ and $B_x=xB_{100\%}$.
+The Tier 3 rate multiplier is
+$$
+g(B)=\max\left(0,\min\left(1,\frac{B/B_{40\%}-0.05}{0.95}\right)\right).
+$$
+Apply it to $F_{35\%}$ for OFL and $F_{40\%}$ for maximum ABC.
+When forecast spawning biomass depends on fishing within the year, solve
+$F=F_{\mathrm{limit}}g(B(F))$ separately for each limit. Forecast catch is the
+sum of Baranov removals times catch weight. The rate is on the mean-one
+selectivity scale in each pollock case.
+
+```{r}
+#| echo: false
+#| results: asis
+runner <- Sys.getenv("FIMS_RP_POLLOCK_RUNNER", "check_fims_reference_points.R")
+if (file.exists(runner)) {
+  output <- system2(file.path(R.home("bin"), "Rscript"),
+                    c("--vanilla", shQuote(normalizePath(runner))),
+                    stdout = TRUE, stderr = TRUE)
+  if (!is.null(attr(output, "status"))) stop(paste(output, collapse = "\n"))
+  cat("```text\n", paste(output, collapse = "\n"), "\n```\n", sep = "")
+} else {
+  cat("Run the commands above in your local pollock checkout to generate the table.")
+}
+```
+
+The 2027 SAFE comparison reproduces 1,896,471 t maximum ABC and
+2,328,447 t OFL before rounding. The five-year cases are schedule and
+recruitment sensitivities, not new advice. All three apply full Tier 3 rates.
+The 2026 schedule uses inferred selectivity and some predicted weights.
+The 2021–2025 selectivity window uses fishery ages; some weights still require
+fills.
+
+## What transfers to other stocks
+
+The standalone FIMS feature branch includes a worked vignette
+(`vignettes/fims-reference-points.Rmd`) with native fitted dynamic B0 and
+Beverton–Holt SRR reference points, plus a schedule-based Ricker option.
+For SRR MSY, solve the equilibrium $R=\mathrm{SRR}[R\phi(F)]$ and maximize
+$R\,\mathrm{YPR}(F)$. This gives a separate $F_{\mathrm{MSY}}$ and
+$B_{\mathrm{MSY}}$, distinct from the Tier 3 proxies. The pollock regression
+above does not fit a new SRR or report SRR-based pollock MSY.
+
+Run the FIMS uncertainty code on joint draws; rebuilding stock-specific
+schedules per draw includes their uncertainty. The convenience wrapper uses
+fixed-effect TMB covariance for estimated SRR parameters, holding the
+schedules and the fitted $\phi(0)$ anchor fixed. The native dynamic B0
+trajectory instead uses annual unfished survival, constant fitted R0 and
+FIMS's spawning convention.

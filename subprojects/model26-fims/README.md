@@ -91,3 +91,21 @@ biomass agreed with the archived conditional fit, and the shared SPR core
 reproduced the baseline and both five-year ABC sensitivities. This verifies
 the conditional bridge and projection adapter, not a new operational SAFE fit
 or a port of the legacy 2024 application.
+
+## Test the proposed FIMS reference-point contribution
+
+The contribution is on the local `feature/standard-reference-points` branch
+in the sibling checkout `../fims-reference-points` (relative to the pollock
+`fims` repository root). It adds an R post-fit interface to the C++/TMB package,
+with no changes to likelihoods or the C++ model. See the
+[Quarto walkthrough](reference-points.qmd) for the fit-to-catch steps.
+An isolated install is available in `.r-library/reference-points` under this
+subproject. From the pollock `fims` repository root, run:
+
+```sh
+Rscript --vanilla subprojects/model26-fims/check_fims_reference_points.R
+```
+
+Use `FIMS_RP_LIBRARY` to point to another install of the feature branch. None
+of the pollock snapshots, schedules, or fit outputs are part of the upstream
+branch. The upstream proposal can be reviewed independently.
