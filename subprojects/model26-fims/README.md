@@ -1,0 +1,54 @@
+# EBS pollock Model 26.0 FIMS benchmark
+
+This is the 2026-input conditional benchmark from the pRUStAM pollock project
+(commit `7e47bfb`), not a replacement for the parent project's FIMS
+application based on 2024 inputs. The broader Rust implementation and the
+three-engine benchmarks remain in [pRUStAM](https://github.com/jimianelli/pRUStAM).
+
+## Run the local analyses
+
+From the repository root:
+
+```sh
+cd subprojects/model26-fims
+Rscript --vanilla reference_points.R
+Rscript --vanilla benchmark_model26_fims.R --check
+Rscript --vanilla benchmark_model26_fims.R
+```
+
+- The first command uses base R and the saved FIMS series. It does not launch a
+  FIMS fit. It checks the SAFE baseline and repeats the two five-year ABC runs.
+- The second command replays the Rceattle state in FIMS to check aligned
+  predictions. It only needs the base snapshot.
+- The third command estimates a conditional FIMS fit from the perturbed
+  snapshot and writes predictions and diagnostics to `results/`.
+  `conditional_model26_fims.R` provides the shared-parameter wrappers for the
+  conditional and recruitment-integrated fits.
+
+The model benchmark pins FIMS 0.11.0 at
+`b8c02834df503103cbbff928aa0368a7a33f34ee` and TMB 1.9.21.
+Set `EBS_MODEL26_FIMS_LIBRARY` to a library with these versions if they are
+not on the standard R library path. The version check expects FIMS installed
+from the exact GitHub revision, with its RemoteSha metadata.
+
+The git-ignored directories keep assessment snapshots and detailed benchmark
+outputs local. Restore the following files from the accompanying assessment
+and pRUStAM checkouts:
+
+| Local path | Source |
+| --- | --- |
+| `local-fixtures/base.tsv`, `local-fixtures/perturbed.tsv` | pRUStAM `local-fixtures/`, or regenerate below |
+| `local-fixtures/age_schedules.csv`, `local-fixtures/initial_states.csv` | Rceattle `results/omit_bts2026_adopted_projections_20261109/deterministic/` |
+| `results/model26_fims_series.csv` | pRUStAM `results/`, or generate with the pinned FIMS fit |
+
+Use `EBS_MODEL26_PROJECTIONS` to read the two projection CSVs at their source
+instead of copying them. Keep the snapshots and detailed outputs out of git and
+GitHub Pages.
+
+The snapshot exporter checks the pinned Model 26.0 fit hash and package versions.
+To regenerate the snapshots from the scientific workspace:
+
+```sh
+Rscript --vanilla export_model26.R /path/to/ebswp_rceattle local-fixtures/base.tsv 0
+Rscript --vanilla export_model26.R /path/to/ebswp_rceattle local-fixtures/perturbed.tsv 0.01
+```

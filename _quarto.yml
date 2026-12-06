@@ -4,6 +4,7 @@ project:
   render:
     - index.qmd
     - qmd/fims-implementation.qmd
+    - subprojects/model26-fims/index.qmd
 
 website:
   title: "ebswp_fims"

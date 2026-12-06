@@ -1,0 +1,60 @@
+---
+title: "Model 26.0 FIMS benchmark"
+subtitle: "Eastern Bering Sea walleye pollock"
+---
+
+This subproject adapts the 1964–2026 Model 26.0 inputs to FIMS for
+conditional benchmarking. The [original FIMS application](../../qmd/fims-implementation.qmd)
+uses 2024 assessment inputs and remains separate.
+
+## What was benchmarked
+
+The historical aligned replay checked numbers at age, total mortality, March
+female spawning biomass, predicted catch, survey indices, and age compositions.
+The largest archived scaled discrepancy was $3.74 \times 10^{-11}$. The
+separate conditional optimization estimated fishing mortality, index catchability,
+mean recruitment and recruitment deviations while holding other assessment
+inputs fixed. It used simplified likelihoods, including marginal rather than
+correlated bottom-trawl errors. The replay and conditional fit test defined
+pieces of the model; they are not a full refit of operational Rceattle Model
+26.0. See the [pRUStAM source project](https://github.com/jimianelli/pRUStAM).
+
+The archived FIMS benchmark used **FIMS 0.11.0**, commit `b8c02834`, with
+**TMB 1.9.21**.
+
+## Recalculated reference points
+
+With the [SAFE Model 26.0 projection schedules](https://noaa-afsc.github.io/EBS_pollock/2026/assessment.html#sec-proj),
+$F_{35\%}=0.429$ per year and $F_{40\%}=0.335$ per year on the mean-one
+selectivity scale. Using the saved FIMS conditional recruitment estimates for
+all 47 age-1 entry years, 1978–2024, gives mean recruitment of **24.80 billion
+fish**, $B_{35\%}$ of **2.187 million t**, and $B_{40\%}$ of **2.500 million t**.
+This recruitment window changes the biomass thresholds; the SPR roots are
+unchanged when biology and selectivity are held fixed.
+
+## 2027 ABC sensitivity
+
+| Input schedules | $F_{40\%}$ per year | 2027 maximum ABC (t) |
+|:--|--:|--:|
+| Reproduced SAFE Model 26.0 baseline | 0.335 | 1,896,471 |
+| 2022–2026 selectivity and weight-at-age means | 0.348 | 1,936,902 |
+| 2021–2025 selectivity and weight-at-age means | 0.347 | 1,888,054 |
+
+Both sensitivity runs use the same Model 26.0 survivors and the 1978–2024
+age-1 recruitment mean from the saved conditional FIMS fit. Fishery and
+spawning weights are averaged separately. Raw fishery selectivity is averaged
+by age, then rescaled to mean one across ages 1–14 and 15+. The 2026
+selectivity was inferred without fishery age data, and terminal weight schedules
+can include predictions. The 2021–2025 alternative uses years informed by
+fishery ages for selectivity; its weights still include fills where needed.
+Both scenarios stayed above $B_{40\%}$ and applied the full SPR-based fishing
+rate. They test input choices, not a new fit or revised advice. The 48,848 t
+difference between windows reflects a change to both schedules, so the
+comparison does not attribute it to either alone.
+
+## Run locally
+
+Open `subprojects/model26-fims/README.md` in the checkout for the commands,
+version pins, and locations of the private local fixtures. The published page
+contains the aggregate results; it does not bundle the assessment inputs or
+full fit output.

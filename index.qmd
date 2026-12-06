@@ -9,7 +9,8 @@ FIMS configuration in this repository.
 
 ## Reports
 
-- [FIMS implementation report](qmd/fims-implementation.qmd)
+- [FIMS implementation report](qmd/fims-implementation.qmd) (2024-input application)
+- [Model 26.0 FIMS benchmark and reference-point sensitivities](subprojects/model26-fims/index.qmd) (separate 2026-input subproject)
 
 ## Scripts
 
