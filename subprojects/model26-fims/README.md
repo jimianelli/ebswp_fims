@@ -79,3 +79,15 @@ The [shareable SPR core](../../reference-points/README.md) includes synthetic
 tests. The pollock adapter uses the separately provided spawning and catch
 weights, selection and 2027 survivors. Leave `FIMS_RECRUITMENT_CSV` unset to
 reproduce the archived snapshot checks.
+
+### Verified locally on December 6, 2026
+
+With R 4.6.1 and TMB 1.9.21, both the v0.11.0 release and the pinned
+0.11.0.9000 main build passed the aligned Model 26.0 replay. The largest
+scaled error was 3.74e-11 (survey indices) for both. The main build also
+completed the 131-parameter conditional fit (optimizer code 0, maximum
+absolute gradient 1.51e-10). Its annual recruitment and March spawning
+biomass agreed with the archived conditional fit, and the shared SPR core
+reproduced the baseline and both five-year ABC sensitivities. This verifies
+the conditional bridge and projection adapter, not a new operational SAFE fit
+or a port of the legacy 2024 application.
