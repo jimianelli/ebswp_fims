@@ -52,3 +52,30 @@ To regenerate the snapshots from the scientific workspace:
 Rscript --vanilla export_model26.R /path/to/ebswp_rceattle local-fixtures/base.tsv 0
 Rscript --vanilla export_model26.R /path/to/ebswp_rceattle local-fixtures/perturbed.tsv 0.01
 ```
+
+## Try newer FIMS locally
+
+The official package uses C++ and TMB. FIMSRTMB is a separate development
+repository. Keep these checks and installs separate from the original pinned
+benchmark and the existing 2024-input application.
+
+```sh
+# From the repository root:
+Rscript --vanilla subprojects/model26-fims/install_current_fims.R main
+Rscript --vanilla subprojects/model26-fims/check_current_fims.R --fit
+FIMS_RECRUITMENT_CSV="$PWD/subprojects/model26-fims/results/model26_fims_current_series.csv" \
+  Rscript --vanilla subprojects/model26-fims/check_common_spr.R
+```
+
+The installer pins GitHub main to `b1beb49b2c4e911f2a3f0c83dfb8a11a27a5d2fb`
+(FIMS 0.11.0.9000). To test the v0.11.0 release, use `release` for installation
+and set `FIMS_LOCAL_LIBRARY` to the corresponding `.r-library/release` path.
+The current-build check first requires the aligned forward replay to pass; use
+`--fit` for the conditional refit. Only `--fit` writes the current-series
+CSV. The API changes on main do not justify treating the 2024 and 2026 models
+as a single fit. This check is confined to the 2026 Model 26.0 bridge.
+
+The [shareable SPR core](../../reference-points/README.md) includes synthetic
+tests. The pollock adapter uses the separately provided spawning and catch
+weights, selection and 2027 survivors. Leave `FIMS_RECRUITMENT_CSV` unset to
+reproduce the archived snapshot checks.
