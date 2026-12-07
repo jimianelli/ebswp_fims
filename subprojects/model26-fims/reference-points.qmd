@@ -10,6 +10,25 @@ execute:
   message: false
 ---
 
+## What Rceattle supplies and what FIMS calculates
+
+**This is a one-year catch projection from a Rceattle starting state, using
+the new FIMS post-fit code.** It does not use the native FIMS projection engine
+to advance the population into 2027, and it does not copy Rceattle's ABC or OFL
+into the results table.
+
+| Step | Source |
+|:--|:--|
+| Start-of-2027 numbers at ages 2 through 15+ | Archived Rceattle Model 26.0 projection. Held fixed across all three cases. |
+| Start-of-2027 age-1 recruitment | Mean from Rceattle (1978–2023) for the SAFE replay; mean from the conditional FIMS fit (1978–2024) for both five-year sensitivities. The mean replaces age 1 in the starting state. |
+| Mortality, maturity, selectivity and weights at age | Rceattle Model 26.0 inputs and schedules. The SAFE replay uses the adopted projection schedules; the sensitivities average selectivity and both weight schedules over the stated five-year windows. |
+| Reference points, Tier 3 fishing rates, and 2027 catch | The new FIMS R functions recompute SPR reference points, solve the ABC and OFL fishing rates, and calculate 2027 catch from numbers at age using the Baranov catch equation. |
+
+The SAFE replay checks whether the new code reproduces the published advice
+when given the adopted inputs. The two sensitivities recalculate catch with
+different schedules and recruitment, without refitting the older age classes
+or projecting a separate FIMS population trajectory.
+
 ## Fit first, calculate reference points second
 
 The Model 26.0 bridge (`index.qmd` in this folder) adapts the EBS pollock snapshot to the

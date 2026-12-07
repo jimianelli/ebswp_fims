@@ -133,6 +133,8 @@ validation used R 4.6.1 and TMB 1.9.21. These commands render the standalone rev
 `results/reference-points.html`. The [walkthrough](reference-points.qmd) explains
 the equations and three numerical regression cases.
 The stock-specific inputs, local R libraries, and detailed fit and projection
-outputs stay out of git. This workflow validates the post-fit Tier 3 calculation
-using Rceattle survivors; a matched native FIMS projection and a full operational
-FIMS fit are separate validation tasks.
+outputs stay out of git. The new FIMS code recomputes Tier 3 rates and 2027 catch from fixed Rceattle
+Model 26.0 survivors (ages 2+). Only age-1 recruitment is replaced, using the
+Rceattle mean for the SAFE replay or the conditional FIMS mean for the two
+sensitivities. A native FIMS projection and a full operational FIMS fit are
+separate validation tasks.
