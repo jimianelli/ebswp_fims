@@ -22,11 +22,17 @@ from the adopted SAFE Rceattle fit.
 From the root of the pollock `fims` checkout:
 
 ```sh
-Rscript --vanilla subprojects/model26-fims/check_current_fims.R --fit
+Rscript --vanilla subprojects/model26-fims/install_current_fims.R reference-points
+FIMS_LOCAL_LIBRARY="$PWD/subprojects/model26-fims/.r-library/reference-points" \
+  Rscript --vanilla subprojects/model26-fims/check_current_fims.R --fit
 Rscript --vanilla subprojects/model26-fims/check_fims_reference_points.R
 ```
 
-The second command uses the reference-point feature installed in
+The [NOAA FIMS baseline](https://github.com/NOAA-FIMS/FIMS/commit/b1beb49)
+is mirrored on the fork’s main branch. The installer pins the
+[reference-point contribution](https://github.com/jimianelli/FIMS/tree/1003b0beb2802937da2d216ece23df0ebe8ca203)
+separately at `1003b0b`. Validation used R 4.6.1 and TMB 1.9.21.
+The regression command uses the reference-point package installed in
 `subprojects/model26-fims/.r-library/reference-points`. It reads the archived
 Model 26.0 mortality, spawning maturity, weight and selectivity schedules and
 projected 2027 survivors, using the FIMS age-entry recruitment average for the
@@ -84,8 +90,9 @@ The standalone FIMS feature branch includes a worked vignette
 Beverton–Holt SRR reference points, plus a schedule-based Ricker option.
 For SRR MSY, solve the equilibrium $R=\mathrm{SRR}[R\phi(F)]$ and maximize
 $R\,\mathrm{YPR}(F)$. This gives a separate $F_{\mathrm{MSY}}$ and
-$B_{\mathrm{MSY}}$, distinct from the Tier 3 proxies. The pollock regression
-above does not fit a new SRR or report SRR-based pollock MSY.
+$B_{\mathrm{MSY}}$, distinct from the Tier 3 proxies. The pollock regression replays catch from archived Rceattle survivors. A
+matched native FIMS projection, a full operational FIMS fit, and fitted
+SRR-based pollock MSY are separate validation tasks.
 
 Run the FIMS uncertainty code on joint draws; rebuilding stock-specific
 schedules per draw includes their uncertainty. The convenience wrapper uses

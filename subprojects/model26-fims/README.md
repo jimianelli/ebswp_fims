@@ -94,18 +94,42 @@ or a port of the legacy 2024 application.
 
 ## Test the proposed FIMS reference-point contribution
 
-The contribution is on the local `feature/standard-reference-points` branch
-in the sibling checkout `../fims-reference-points` (relative to the pollock
-`fims` repository root). It adds an R post-fit interface to the C++/TMB package,
-with no changes to likelihoods or the C++ model. See the
-[Quarto walkthrough](reference-points.qmd) for the fit-to-catch steps.
-An isolated install is available in `.r-library/reference-points` under this
-subproject. From the pollock `fims` repository root, run:
+The [fork's main branch](https://github.com/jimianelli/FIMS/tree/main) was
+fast-forwarded to NOAA's `b1beb49` on December 6, 2026 (Alaska time). The
+[feature branch](https://github.com/jimianelli/FIMS/tree/feature/standard-reference-points)
+adds an R post-fit interface to the C++/TMB package at `1003b0b`. The feature
+leaves the likelihood and C++ model unchanged. Keep the fork's main branch
+aligned with NOAA and develop the reference-point changes on the feature
+branch. For each future upstream update, test the feature on the new baseline
+before changing the pollock pin. To refresh the fork next time, use GitHub’s
+**Sync fork** on `main`, or run `gh repo sync jimianelli/FIMS --branch main`.
+If GitHub reports divergence, inspect the comparison rather than forcing the
+sync. Bring the new upstream commit into the feature branch, rerun the package
+tests and pollock checks below, and update the installer pin to the tested
+feature commit. For eventual NOAA review, open a PR from the feature branch,
+with the package vignette and tests as the reproducible example.
+
+With the assessment fixtures described above, run from the pollock repo root:
 
 ```sh
+Rscript --vanilla subprojects/model26-fims/install_current_fims.R reference-points
+FIMS_LOCAL_LIBRARY="$PWD/subprojects/model26-fims/.r-library/reference-points" \
+  Rscript --vanilla subprojects/model26-fims/check_current_fims.R --fit
 Rscript --vanilla subprojects/model26-fims/check_fims_reference_points.R
+cd subprojects/model26-fims
+render_dir=$(mktemp -d)
+cp reference-points.qmd "$render_dir/"
+FIMS_RP_POLLOCK_RUNNER="$PWD/check_fims_reference_points.R" \
+  quarto render "$render_dir/reference-points.qmd"
+mv "$render_dir/reference-points.html" results/reference-points.html
 ```
 
-Use `FIMS_RP_LIBRARY` to point to another install of the feature branch. None
-of the pollock snapshots, schedules, or fit outputs are part of the upstream
-branch. The upstream proposal can be reviewed independently.
+The installer uses the exact fork commit and a project-local R library.
+`FIMS_RP_LIBRARY` accepts another feature installation for comparison. The
+validation used R 4.6.1 and TMB 1.9.21. These commands render the standalone review copy to
+`results/reference-points.html`. The [walkthrough](reference-points.qmd) explains
+the equations and three numerical regression cases.
+The stock-specific inputs, local R libraries, and detailed fit and projection
+outputs stay out of git. This workflow validates the post-fit Tier 3 calculation
+using Rceattle survivors; a matched native FIMS projection and a full operational
+FIMS fit are separate validation tasks.
