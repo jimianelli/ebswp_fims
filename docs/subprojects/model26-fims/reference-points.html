@@ -2350,7 +2350,7 @@ window.Quarto = {
    
   <ul>
   <li><a href="#fit-first-calculate-reference-points-second" id="toc-fit-first-calculate-reference-points-second" class="nav-link active" data-scroll-target="#fit-first-calculate-reference-points-second">Fit first, calculate reference points second</a></li>
-  <li><a href="#reference-points-and-forecast-catch" id="toc-reference-points-and-forecast-catch" class="nav-link" data-scroll-target="#reference-points-and-forecast-catch">Reference points and forecast catch</a></li>
+  <li><a href="#reference-points-and-projected-catch" id="toc-reference-points-and-projected-catch" class="nav-link" data-scroll-target="#reference-points-and-projected-catch">Reference points and projected catch</a></li>
   <li><a href="#what-transfers-to-other-stocks" id="toc-what-transfers-to-other-stocks" class="nav-link" data-scroll-target="#what-transfers-to-other-stocks">What transfers to other stocks</a></li>
   </ul>
 </nav>
@@ -2387,12 +2387,13 @@ window.Quarto = {
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">--vanilla</span> subprojects/model26-fims/check_fims_reference_points.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The <a href="https://github.com/NOAA-FIMS/FIMS/commit/b1beb49">NOAA FIMS baseline</a> is mirrored on the fork’s main branch. The installer pins the <a href="https://github.com/jimianelli/FIMS/tree/1003b0beb2802937da2d216ece23df0ebe8ca203">reference-point contribution</a> separately at <code>1003b0b</code>. Validation used R 4.6.1 and TMB 1.9.21. The regression command uses the reference-point package installed in <code>subprojects/model26-fims/.r-library/reference-points</code>. It reads the archived Model 26.0 mortality, spawning maturity, weight and selectivity schedules and projected 2027 survivors, using the FIMS age-entry recruitment average for the two five-year sensitivities. The SAFE replay uses the adopted Rceattle recruitment window (1978–2023); the sensitivities use FIMS 1978–2024. Catch weights and spawning weights enter separate calculations.</p>
 </section>
-<section id="reference-points-and-forecast-catch" class="level2">
-<h2 class="anchored" data-anchor-id="reference-points-and-forecast-catch">Reference points and forecast catch</h2>
+<section id="reference-points-and-projected-catch" class="level2">
+<h2 class="anchored" data-anchor-id="reference-points-and-projected-catch">Reference points and projected catch</h2>
+<p>These are conditional projections. The ABC and OFL calculations apply different fishing mortality rates under specified harvest rules. Here, <em>forecast</em> refers to prediction of future natural conditions, rather than comparison of alternative fishing pressures.</p>
 <p>With fishing mortality multiplier <span class="math inline">\(F\)</span>, selectivity <span class="math inline">\(s_{a,f}\)</span> and natural mortality <span class="math inline">\(M_a\)</span>, total mortality is <span class="math inline">\(Z_a=M_a+F\sum_f s_{a,f}\)</span>. Per-recruit numbers propagate with <span class="math inline">\(\exp(-Z_a)\)</span> from the source age. The terminal plus group accumulates survivors, and spawning abundance uses <span class="math inline">\(\exp(-t_s Z_a)\)</span> for spawning fraction <span class="math inline">\(t_s\)</span>.</p>
 <p>If <span class="math inline">\(\phi(F)\)</span> is spawning biomass per recruit, solve <span class="math inline">\(\phi(F_x)/\phi(0)=x\)</span>. The management biomass proxies are <span class="math inline">\(B_{100\%}=\bar R\phi(0)\)</span> and <span class="math inline">\(B_x=xB_{100\%}\)</span>. The Tier 3 rate multiplier is <span class="math display">\[
 g(B)=\max\left(0,\min\left(1,\frac{B/B_{40\%}-0.05}{0.95}\right)\right).
-\]</span> Apply it to <span class="math inline">\(F_{35\%}\)</span> for OFL and <span class="math inline">\(F_{40\%}\)</span> for maximum ABC. When forecast spawning biomass depends on fishing within the year, solve <span class="math inline">\(F=F_{\mathrm{limit}}g(B(F))\)</span> separately for each limit. Forecast catch is the sum of Baranov removals times catch weight. The rate is on the mean-one selectivity scale in each pollock case.</p>
+\]</span> Apply it to <span class="math inline">\(F_{35\%}\)</span> for OFL and <span class="math inline">\(F_{40\%}\)</span> for maximum ABC. When projected spawning biomass depends on fishing within the year, solve <span class="math inline">\(F=F_{\mathrm{limit}}g(B(F))\)</span> separately for each limit. Projected catch is the sum of Baranov removals times catch weight. The rate is on the mean-one selectivity scale in each pollock case.</p>
 <pre class="text"><code>            case mean_R_million          F35          F40     B100_kt
  SAFE Model 26.0    24437.39769 0.4288849163 0.3347283200 6158.202967
        2022-2026    24798.89161 0.4499557407 0.3482143651 5969.401188

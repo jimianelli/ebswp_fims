@@ -40,7 +40,12 @@ two five-year sensitivities. The SAFE replay uses the adopted Rceattle
 recruitment window (1978–2023); the sensitivities use FIMS 1978–2024.
 Catch weights and spawning weights enter separate calculations.
 
-## Reference points and forecast catch
+## Reference points and projected catch
+
+These are conditional projections. The ABC and OFL calculations apply
+different fishing mortality rates under specified harvest rules. Here,
+*forecast* refers to prediction of future natural conditions, rather than
+comparison of alternative fishing pressures.
 
 With fishing mortality multiplier $F$, selectivity $s_{a,f}$ and natural
 mortality $M_a$, total mortality is $Z_a=M_a+F\sum_f s_{a,f}$.
@@ -56,8 +61,8 @@ $$
 g(B)=\max\left(0,\min\left(1,\frac{B/B_{40\%}-0.05}{0.95}\right)\right).
 $$
 Apply it to $F_{35\%}$ for OFL and $F_{40\%}$ for maximum ABC.
-When forecast spawning biomass depends on fishing within the year, solve
-$F=F_{\mathrm{limit}}g(B(F))$ separately for each limit. Forecast catch is the
+When projected spawning biomass depends on fishing within the year, solve
+$F=F_{\mathrm{limit}}g(B(F))$ separately for each limit. Projected catch is the
 sum of Baranov removals times catch weight. The rate is on the mean-one
 selectivity scale in each pollock case.
 
