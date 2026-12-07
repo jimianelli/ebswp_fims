@@ -10,7 +10,42 @@ execute:
   message: false
 ---
 
-## What Rceattle supplies and what FIMS calculates
+## Preferred example: project from the FIMS-fitted population
+
+FIMS fits the historical conditional model through 2026 and supplies its own
+start-of-2027 numbers at ages 2 through 15+. The projection verifies the FIMS
+terminal numbers independently from 2026 numbers and mortality, including
+survivors entering and staying in the plus group. Age 1 is set to the
+1978–2024 mean from the FIMS fit (24.799 billion fish). The FIMS reference-point
+extension then solves the 2027 Tier 3 fishing rates and computes catch.
+
+| Five-year selectivity and weight window | $F_{40\%}$ per year | 2027 maximum ABC (t) | 2027 OFL (t) |
+|:--|--:|--:|--:|
+| 2022–2026 | 0.348214 | 1,949,487 | 2,410,490 |
+| 2021–2025 | 0.346833 | 1,900,733 | 2,343,395 |
+
+The projection reads **no Rceattle projection schedules, initial-state files,
+or catch outputs**. It uses the FIMS fit's terminal natural mortality and
+carries forward biology and the averaged weight and selectivity inputs already
+configured in the historical bridge, including the March spawning convention.
+The historical bridge still fixes several Model 26.0 inputs, including
+starting abundance in 1964 and historical selectivity, so this is not a full
+independent FIMS assessment. FIMS advances the population into 2027; the
+post-fit extension, rather than a native FIMS future-year model run, calculates
+2027 catch under the two harvest rules.
+
+Run from the pollock repo root after installing the pinned feature:
+
+```sh
+Rscript --vanilla subprojects/model26-fims/check_fims_fitted_projection.R
+```
+
+Both scenarios are Tier 3a. Holding recruitment and the five-year schedule
+choices fixed, replacing the Rceattle starting population with the FIMS one
+raises maximum ABC by about 12.6 thousand t in each comparison below. The
+differences are between conditional projections, not revised advice.
+
+## SAFE cross-check: project from the Rceattle starting population
 
 **This is a one-year catch projection from a Rceattle starting state, using
 the new FIMS post-fit code.** It does not use the native FIMS projection engine
@@ -114,9 +149,10 @@ The standalone FIMS feature branch includes a worked vignette
 Beverton–Holt SRR reference points, plus a schedule-based Ricker option.
 For SRR MSY, solve the equilibrium $R=\mathrm{SRR}[R\phi(F)]$ and maximize
 $R\,\mathrm{YPR}(F)$. This gives a separate $F_{\mathrm{MSY}}$ and
-$B_{\mathrm{MSY}}$, distinct from the Tier 3 proxies. The pollock regression replays catch from archived Rceattle survivors. A
-matched native FIMS projection, a full operational FIMS fit, and fitted
-SRR-based pollock MSY are separate validation tasks.
+$B_{\mathrm{MSY}}$, distinct from the Tier 3 proxies. The SAFE cross-check uses archived Rceattle survivors; the preferred example
+uses FIMS survivors. A full operational FIMS fit, a comparison to a native
+future-year FIMS catch run, and fitted SRR-based pollock MSY remain separate
+validation tasks.
 
 Run the FIMS uncertainty code on joint draws; rebuilding stock-specific
 schedules per draw includes their uncertainty. The convenience wrapper uses

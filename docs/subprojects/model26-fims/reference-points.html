@@ -2349,7 +2349,8 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#what-rceattle-supplies-and-what-fims-calculates" id="toc-what-rceattle-supplies-and-what-fims-calculates" class="nav-link active" data-scroll-target="#what-rceattle-supplies-and-what-fims-calculates">What Rceattle supplies and what FIMS calculates</a></li>
+  <li><a href="#preferred-example-project-from-the-fims-fitted-population" id="toc-preferred-example-project-from-the-fims-fitted-population" class="nav-link active" data-scroll-target="#preferred-example-project-from-the-fims-fitted-population">Preferred example: project from the FIMS-fitted population</a></li>
+  <li><a href="#safe-cross-check-project-from-the-rceattle-starting-population" id="toc-safe-cross-check-project-from-the-rceattle-starting-population" class="nav-link" data-scroll-target="#safe-cross-check-project-from-the-rceattle-starting-population">SAFE cross-check: project from the Rceattle starting population</a></li>
   <li><a href="#fit-first-calculate-reference-points-second" id="toc-fit-first-calculate-reference-points-second" class="nav-link" data-scroll-target="#fit-first-calculate-reference-points-second">Fit first, calculate reference points second</a></li>
   <li><a href="#reference-points-and-projected-catch" id="toc-reference-points-and-projected-catch" class="nav-link" data-scroll-target="#reference-points-and-projected-catch">Reference points and projected catch</a></li>
   <li><a href="#what-transfers-to-other-stocks" id="toc-what-transfers-to-other-stocks" class="nav-link" data-scroll-target="#what-transfers-to-other-stocks">What transfers to other stocks</a></li>
@@ -2378,8 +2379,46 @@ window.Quarto = {
 </header>
 
 
-<section id="what-rceattle-supplies-and-what-fims-calculates" class="level2">
-<h2 class="anchored" data-anchor-id="what-rceattle-supplies-and-what-fims-calculates">What Rceattle supplies and what FIMS calculates</h2>
+<section id="preferred-example-project-from-the-fims-fitted-population" class="level2">
+<h2 class="anchored" data-anchor-id="preferred-example-project-from-the-fims-fitted-population">Preferred example: project from the FIMS-fitted population</h2>
+<p>FIMS fits the historical conditional model through 2026 and supplies its own start-of-2027 numbers at ages 2 through 15+. The projection verifies the FIMS terminal numbers independently from 2026 numbers and mortality, including survivors entering and staying in the plus group. Age 1 is set to the 1978–2024 mean from the FIMS fit (24.799 billion fish). The FIMS reference-point extension then solves the 2027 Tier 3 fishing rates and computes catch.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Five-year selectivity and weight window</th>
+<th style="text-align: right;"><span class="math inline">\(F_{40\%}\)</span> per year</th>
+<th style="text-align: right;">2027 maximum ABC (t)</th>
+<th style="text-align: right;">2027 OFL (t)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2022–2026</td>
+<td style="text-align: right;">0.348214</td>
+<td style="text-align: right;">1,949,487</td>
+<td style="text-align: right;">2,410,490</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2021–2025</td>
+<td style="text-align: right;">0.346833</td>
+<td style="text-align: right;">1,900,733</td>
+<td style="text-align: right;">2,343,395</td>
+</tr>
+</tbody>
+</table>
+<p>The projection reads <strong>no Rceattle projection schedules, initial-state files, or catch outputs</strong>. It uses the FIMS fit’s terminal natural mortality and carries forward biology and the averaged weight and selectivity inputs already configured in the historical bridge, including the March spawning convention. The historical bridge still fixes several Model 26.0 inputs, including starting abundance in 1964 and historical selectivity, so this is not a full independent FIMS assessment. FIMS advances the population into 2027; the post-fit extension, rather than a native FIMS future-year model run, calculates 2027 catch under the two harvest rules.</p>
+<p>Run from the pollock repo root after installing the pinned feature:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">--vanilla</span> subprojects/model26-fims/check_fims_fitted_projection.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Both scenarios are Tier 3a. Holding recruitment and the five-year schedule choices fixed, replacing the Rceattle starting population with the FIMS one raises maximum ABC by about 12.6 thousand t in each comparison below. The differences are between conditional projections, not revised advice.</p>
+</section>
+<section id="safe-cross-check-project-from-the-rceattle-starting-population" class="level2">
+<h2 class="anchored" data-anchor-id="safe-cross-check-project-from-the-rceattle-starting-population">SAFE cross-check: project from the Rceattle starting population</h2>
 <p><strong>This is a one-year catch projection from a Rceattle starting state, using the new FIMS post-fit code.</strong> It does not use the native FIMS projection engine to advance the population into 2027, and it does not copy Rceattle’s ABC or OFL into the results table.</p>
 <table class="caption-top table">
 <colgroup>
@@ -2417,10 +2456,10 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="fit-first-calculate-reference-points-second">Fit first, calculate reference points second</h2>
 <p>The Model 26.0 bridge (<code>index.qmd</code> in this folder) adapts the EBS pollock snapshot to the C++/TMB version of FIMS. It first checks the historical replay, then estimates a conditional model with fishing mortality, catchability, mean recruitment and recruitment deviations free. It writes annual recruitment to <code>results/model26_fims_current_series.csv</code>. This conditional fit is distinct from the adopted SAFE Rceattle fit.</p>
 <p>From the root of the pollock <code>fims</code> checkout:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">--vanilla</span> subprojects/model26-fims/install_current_fims.R reference-points</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">FIMS_LOCAL_LIBRARY</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/subprojects/model26-fims/.r-library/reference-points&quot;</span> <span class="dt">\</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">Rscript</span> <span class="at">--vanilla</span> subprojects/model26-fims/check_current_fims.R <span class="at">--fit</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">--vanilla</span> subprojects/model26-fims/check_fims_reference_points.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">--vanilla</span> subprojects/model26-fims/install_current_fims.R reference-points</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="va">FIMS_LOCAL_LIBRARY</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/subprojects/model26-fims/.r-library/reference-points&quot;</span> <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">Rscript</span> <span class="at">--vanilla</span> subprojects/model26-fims/check_current_fims.R <span class="at">--fit</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">--vanilla</span> subprojects/model26-fims/check_fims_reference_points.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The <a href="https://github.com/NOAA-FIMS/FIMS/commit/b1beb49">NOAA FIMS baseline</a> is mirrored on the fork’s main branch. The installer pins the <a href="https://github.com/jimianelli/FIMS/tree/1003b0beb2802937da2d216ece23df0ebe8ca203">reference-point contribution</a> separately at <code>1003b0b</code>. Validation used R 4.6.1 and TMB 1.9.21. The regression command uses the reference-point package installed in <code>subprojects/model26-fims/.r-library/reference-points</code>. It reads the archived Model 26.0 mortality, spawning maturity, weight and selectivity schedules and projected 2027 survivors, using the FIMS age-entry recruitment average for the two five-year sensitivities. The SAFE replay uses the adopted Rceattle recruitment window (1978–2023); the sensitivities use FIMS 1978–2024. Catch weights and spawning weights enter separate calculations.</p>
 </section>
 <section id="reference-points-and-projected-catch" class="level2">
@@ -2442,7 +2481,7 @@ g(B)=\max\left(0,\min\left(1,\frac{B/B_{40\%}-0.05}{0.95}\right)\right).
 </section>
 <section id="what-transfers-to-other-stocks" class="level2">
 <h2 class="anchored" data-anchor-id="what-transfers-to-other-stocks">What transfers to other stocks</h2>
-<p>The standalone FIMS feature branch includes a worked vignette (<code>vignettes/fims-reference-points.Rmd</code>) with native fitted dynamic B0 and Beverton–Holt SRR reference points, plus a schedule-based Ricker option. For SRR MSY, solve the equilibrium <span class="math inline">\(R=\mathrm{SRR}[R\phi(F)]\)</span> and maximize <span class="math inline">\(R\,\mathrm{YPR}(F)\)</span>. This gives a separate <span class="math inline">\(F_{\mathrm{MSY}}\)</span> and <span class="math inline">\(B_{\mathrm{MSY}}\)</span>, distinct from the Tier 3 proxies. The pollock regression replays catch from archived Rceattle survivors. A matched native FIMS projection, a full operational FIMS fit, and fitted SRR-based pollock MSY are separate validation tasks.</p>
+<p>The standalone FIMS feature branch includes a worked vignette (<code>vignettes/fims-reference-points.Rmd</code>) with native fitted dynamic B0 and Beverton–Holt SRR reference points, plus a schedule-based Ricker option. For SRR MSY, solve the equilibrium <span class="math inline">\(R=\mathrm{SRR}[R\phi(F)]\)</span> and maximize <span class="math inline">\(R\,\mathrm{YPR}(F)\)</span>. This gives a separate <span class="math inline">\(F_{\mathrm{MSY}}\)</span> and <span class="math inline">\(B_{\mathrm{MSY}}\)</span>, distinct from the Tier 3 proxies. The SAFE cross-check uses archived Rceattle survivors; the preferred example uses FIMS survivors. A full operational FIMS fit, a comparison to a native future-year FIMS catch run, and fitted SRR-based pollock MSY remain separate validation tasks.</p>
 <p>Run the FIMS uncertainty code on joint draws; rebuilding stock-specific schedules per draw includes their uncertainty. The convenience wrapper uses fixed-effect TMB covariance for estimated SRR parameters, holding the schedules and the fitted <span class="math inline">\(\phi(0)\)</span> anchor fixed. The native dynamic B0 trajectory instead uses annual unfished survival, constant fitted R0 and FIMS’s spawning convention.</p>
 </section>
 

@@ -112,6 +112,24 @@ tests and pollock checks below, and update the installer pin to the tested
 feature commit. For eventual NOAA review, open a PR from the feature branch,
 with the package vignette and tests as the reproducible example.
 
+### Preferred example: start from the FIMS fit
+
+From the pollock repo root, with just the two historical snapshot TSVs:
+
+```sh
+Rscript --vanilla subprojects/model26-fims/install_current_fims.R reference-points
+Rscript --vanilla subprojects/model26-fims/check_fims_fitted_projection.R
+```
+
+The runner refits the conditional FIMS bridge and checks FIMS's own
+start-of-2027 survivors against the 2026 survival equation, including the
+plus group. It sets age-1 recruitment to the FIMS 1978–2024 mean and
+calculates 2027 ABC and OFL using the FIMS reference-point functions.
+This path does not need Rceattle projection CSVs or a saved recruitment
+series. It retains the historical bridge's fixed Model 26.0 assumptions.
+
+### Cross-check: reproduce the SAFE from Rceattle survivors
+
 With the assessment fixtures described above, run from the pollock repo root:
 
 ```sh
