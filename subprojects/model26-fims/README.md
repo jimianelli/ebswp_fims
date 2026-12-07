@@ -94,6 +94,9 @@ or a port of the legacy 2024 application.
 
 ## Test the proposed FIMS reference-point contribution
 
+[Read the rendered walkthrough](https://jimianelli.github.io/ebswp_fims/subprojects/model26-fims/reference-points.html)
+for the equations and aggregate comparison results.
+
 The [fork's main branch](https://github.com/jimianelli/FIMS/tree/main) was
 fast-forwarded to NOAA's `b1beb49` on December 6, 2026 (Alaska time). The
 [feature branch](https://github.com/jimianelli/FIMS/tree/feature/standard-reference-points)
